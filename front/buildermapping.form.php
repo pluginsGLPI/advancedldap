@@ -78,6 +78,12 @@ if (isset($_POST['update'])) {
                 continue;
             }
 
+            // Only the declared sections may be written; otherwise the posted
+            // key would select an arbitrary column of the mapping table.
+            if (!in_array($section_name, $builder_itemtype::getSectionNames(), true)) {
+                continue;
+            }
+
             // Validate JSON
             try {
                 json_decode($json_content, true);
