@@ -54,7 +54,7 @@ final class LdapConnection
      * @param AuthLDAP $authldap The directory to connect to
      * @return Connection|false The connection, or false on failure
      */
-    public static function connect(AuthLDAP $authldap)
+    public static function connect(AuthLDAP $authldap): Connection|false
     {
         $rootdn_passwd = $authldap->fields['rootdn_passwd'] ?? '';
         $decrypted_passwd = (new GLPIKey())->decrypt(is_string($rootdn_passwd) ? $rootdn_passwd : '');
@@ -70,9 +70,9 @@ final class LdapConnection
 
         try {
             $ds = AuthLDAP::connectToServer(...$parameters);
-        } catch (RuntimeException $e) {
+        } catch (RuntimeException $runtimeException) {
             $ds = false;
-            $reason = $e->getMessage();
+            $reason = $runtimeException->getMessage();
         }
 
         if ($ds === false) {

@@ -30,12 +30,15 @@
 
 namespace GlpiPlugin\Advancedldap\Tests;
 
+use AuthLDAP;
 use Glpi\Tests\DbTestCase;
 use GlpiPlugin\Advancedldap\LdapConnection;
+use Psr\Log\LogLevel;
 
 /**
  * @method void assertSame($expected, $actual, string $message = '')
  * @method void assertCount(int $expectedCount, $haystack, string $message = '')
+ * @method void assertFalse($condition, string $message = '')
  */
 final class LdapConnectionTest extends DbTestCase
 {
@@ -134,5 +137,12 @@ final class LdapConnectionTest extends DbTestCase
 
         $this->assertSame('', $parameters[0]);
         $this->assertSame(10, $parameters[9]);
+    }
+
+    public function testConnectReturnsFalseWithoutHost(): void
+    {
+        $authldap = $this->createItem(AuthLDAP::class, ['name' => 'no host', 'host' => '', 'port' => 389]);
+        $this->assertFalse(LdapConnection::connect($authldap));
+        $this->hasPhpLogRecordThatContains('No host provided for connection!', LogLevel::DEBUG);
     }
 }

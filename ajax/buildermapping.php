@@ -56,6 +56,7 @@ switch ($action) {
         if (!is_string($section) || empty($section)) {
             throw new BadRequestHttpException('Missing section parameter');
         }
+
         if (!in_array($section, $builder_itemtype::getSectionNames(), true)) {
             throw new BadRequestHttpException('Invalid section parameter');
         }
