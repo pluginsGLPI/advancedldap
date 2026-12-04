@@ -78,6 +78,11 @@ if (isset($_POST['update'])) {
                 continue;
             }
 
+            // A posted key selects the target column: keep it to real sections.
+            if (!in_array($section_name, $builder_itemtype::getSectionNames(), true)) {
+                continue;
+            }
+
             // Validate JSON
             try {
                 json_decode($json_content, true);
